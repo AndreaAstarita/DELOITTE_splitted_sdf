@@ -1,0 +1,258 @@
+<pdf>
+<head>
+    <style>
+        *{
+            font-family:sans-serif;
+        }
+        .headertbl{
+            font-weight: bold;
+            background-color: rgb(211,211,211);
+            text-align: center;
+        }
+        .bodyTbl{
+            border-collapse: collapse;
+            border-spacing: 0;
+            width: 100%;
+            table-layout: fixed
+        }
+        .bodyTbl span{
+            white-space: normal;
+        }
+    </style>
+</head>
+<body size="A4-LANDSCAPE">
+<table style="margin:20px auto 0 auto; border:1px solid black; <%if(isDownload==true){%>width:100<%}else{%>width:90<%}%>%;">
+    <tr>
+        <td style="padding:2px; border:1px solid black; width:50%;">
+            <p><br/><b>Cedente/prestatore (fornitore)</b></p>
+            <p style="margin-top:10px; padding-left: 10px;">
+                Identificativo fiscale ai fini IVA: <%=header.CedentePrestatore.DatiAnagrafici.IdFiscaleIVA.IdPaese%><%=header.CedentePrestatore.DatiAnagrafici.IdFiscaleIVA.IdCodice%><br/>
+                Codice fiscale: <%=header.CedentePrestatore.DatiAnagrafici.CodiceFiscale%><br/>
+                Denominazione: <%=nlapiEscapeXML(header.CedentePrestatore.DatiAnagrafici.Anagrafica.Denominazione)%><br/>
+                Regime fiscale: <%=header.CedentePrestatore.DatiAnagrafici.RegimeFiscale%><br/>
+                Indirizzo: <%=nlapiEscapeXML(header.CedentePrestatore.Sede.Indirizzo)%><br/>
+                Comune: <%=header.CedentePrestatore.Sede.Comune%> Provincia: <%=header.CedentePrestatore.Sede.Provincia%><br/>
+                Cap: <%=header.CedentePrestatore.Sede.CAP%> Nazione: <%=header.CedentePrestatore.Sede.Nazione%>
+            </p>
+        </td>
+        <td style="padding:2px; border:1px solid black; width:50%;">
+            <p><%if(isDownload){%><br/><%}%><b>Cessionario/committente (cliente)</b></p>
+            <p style="margin-top:10px; padding-left: 10px;">
+                <%if(header.CessionarioCommittente.DatiAnagrafici.IdFiscaleIVA){%>
+                    Identificativo fiscale ai fini IVA: <%=header.CessionarioCommittente.DatiAnagrafici.IdFiscaleIVA.IdPaese%><%=header.CessionarioCommittente.DatiAnagrafici.IdFiscaleIVA.IdCodice%><br/>
+                <%}%>
+                Codice fiscale: <%=header.CessionarioCommittente.DatiAnagrafici.CodiceFiscale%><br/>
+                Cognome nome: <%=nlapiEscapeXML(header.CessionarioCommittente.DatiAnagrafici.Anagrafica.Denominazione)%><br/>
+                Indirizzo: <%=header.CessionarioCommittente.Sede.Indirizzo%><br/>
+                Comune: <%=header.CessionarioCommittente.Sede.Comune%> Provincia: <%=header.CessionarioCommittente.Sede.Provincia%><br/>
+                Cap: <%=header.CessionarioCommittente.Sede.CAP%> Nazione: <%=header.CessionarioCommittente.Sede.Nazione%>
+            </p>
+        </td>
+    </tr>
+</table>
+
+<table class="bodyTbl" style="margin:20px auto 0 auto; <%if(isDownload==true){%>width:100<%}else{%>width:90<%}%>%;">
+    <tr>
+        <td style="border-top:1px solid black;border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            Tipologia documento
+        </td>
+        <td style="border-top:1px solid black;border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            Causale
+        </td>
+        <td style="border-top:1px solid black;border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            Numero documento
+        </td>
+        <td style="border-top:1px solid black;border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            Data documento
+        </td>
+        <td style="border-top:1px solid black;border-left:1px solid black;border-bottom:1px solid black;border-right:1px solid black;" class="headertbl">
+            Codice destinatario
+        </td>
+    </tr>
+    <tr>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;">
+            <%=body.DatiGenerali.DatiGeneraliDocumento.TipoDocumento%>
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;">
+            <span><%=nlapiEscapeXML(body.DatiGenerali.DatiGeneraliDocumento.Causale)%></span>
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" align="center">
+            <%=body.DatiGenerali.DatiGeneraliDocumento.Numero%>
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" align="center">
+            <%=body.DatiGenerali.DatiGeneraliDocumento.Data%>
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;border-right:1px solid black;" align="center">
+            <%if(body.DatiGenerali.DatiOrdineAcquisto){%>
+                <%body.DatiGenerali.DatiOrdineAcquisto.CodiceCIG?body.DatiGenerali.DatiOrdineAcquisto.CodiceCIG:body.DatiGenerali.DatiOrdineAcquisto.CodiceCUP%>
+            <%}%>
+        </td>
+    </tr>
+</table>
+
+<table class="bodyTbl" style="margin:0 auto; <%if(isDownload==true){%>width:100<%}else{%>width:90<%}%>%;">
+    <tr>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" width="15%" class="headertbl">
+            Cod. articolo
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" width="30%" class="headertbl">
+            Descrizione
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" width="10%" class="headertbl">
+            Quantità
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" width="11%" class="headertbl">
+            Prezzo unitario
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" width="7%" class="headertbl">
+            UM
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" width="8%" class="headertbl">
+            %IVA
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;border-right:1px solid black;" width="18%" class="headertbl">
+            Prezzo Totale
+        </td>
+    </tr>
+    <%_.each(body.DatiBeniServizi.DettaglioLinee, function(linea){%>
+        <tr>
+            <td style="border-left:1px solid black;border-bottom:1px solid black;">
+                <%if(linea.CodiceArticolo){%>
+                    <%=linea.CodiceArticolo.CodiceValore%>
+                <%}%>
+            </td>
+            <td style="border-left:1px solid black;border-bottom:1px solid black;">
+                <span><%=nlapiEscapeXML(linea.Descrizione)%></span>
+            </td>
+            <td style="border-left:1px solid black;border-bottom:1px solid black;" align="right">
+                <%=formatNumberForScreen(parseFloat(linea.Quantita,10))%>
+            </td>
+            <td style="border-left:1px solid black;border-bottom:1px solid black;" align="right">
+                <%=formatNumberForScreen(parseFloat(linea.PrezzoUnitario,10))%>
+            </td>
+            <td style="border-left:1px solid black;border-bottom:1px solid black;" align="center">
+                <%=linea.UnitaMisura%>
+            </td>
+            <td style="border-left:1px solid black;border-bottom:1px solid black;" align="right">
+                <%=linea.AliquotaIVA=="0.00"?linea.Natura:formatNumberForScreen(linea.AliquotaIVA)%>
+            </td>
+            <td style="border-left:1px solid black;border-bottom:1px solid black;border-right:1px solid black;" align="right">
+                <%=formatNumberForScreen(parseFloat(linea.PrezzoTotale,10))%>
+            </td>
+        </tr>
+    <%});%>
+</table>
+
+<table class="bodyTbl" style="margin:30px auto 0 auto; <%if(isDownload==true){%>width:100<%}else{%>width:90<%}%>%">
+    <tr>
+        <td style="border:1px solid black; background-color: rgb(224,255,255);" colspan="5" align="center">
+            <b>RIEPILOGHI IVA E TOTALI</b>
+        </td>
+    </tr>
+    <tr>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            esigibilità iva / riferimenti normativi
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            % iva
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            Spese accessorie
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            Totale imposta
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;border-right:1px solid black;" class="headertbl">
+            Totale imponibile
+        </td>
+    </tr>
+    <%_.each(body.DatiBeniServizi.DatiRiepilogo, function(datiRiepilogo){%>
+        <tr>
+            <td style="border-left:1px solid black;border-bottom:1px solid black;">
+                <%=datiRiepilogo.EsigibilitaIVA%>
+            </td>
+            <td align="right" style="border-left:1px solid black;border-bottom:1px solid black;">
+                <%=datiRiepilogo.AliquotaIVA=="0.00"?datiRiepilogo.Natura:formatNumberForScreen(datiRiepilogo.AliquotaIVA)%>
+            </td>
+            <td align="right" style="border-left:1px solid black;border-bottom:1px solid black;">
+                <%=formatNumberForScreen(datiRiepilogo.SpeseAccessorie)%>
+            </td>
+            <td align="right" style="border-left:1px solid black;border-bottom:1px solid black;">
+                <%=formatNumberForScreen(datiRiepilogo.Imposta)%>
+            </td>
+            <td align="right" style="border-left:1px solid black;border-bottom:1px solid black;border-right:1px solid black;">
+                <%=formatNumberForScreen(datiRiepilogo.ImponibileImporto)%>
+            </td>
+        </tr>
+    <%});%>
+</table>
+<table class="bodyTbl" style="margin:0 auto; <%if(isDownload==true){%>width:100<%}else{%>width:90<%}%>%">
+    <tr>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            Importo bollo
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            Sconto/Maggiorazione
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;" class="headertbl">
+            Valuta
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;border-right:1px solid black;" class="headertbl">
+            Totale documento
+        </td>
+    </tr>
+    <tr>
+        <td align="right" style="border-left:1px solid black;border-bottom:1px solid black;">
+            <%if(body.DatiGenerali.DatiGeneraliDocumento.DatiBollo){%><%=formatNumberForScreen(body.DatiGenerali.DatiGeneraliDocumento.DatiBollo.ImportoBollo)%><%}%>
+        </td>
+        <td align="right" style="border-left:1px solid black;border-bottom:1px solid black;">
+            <%if(body.DatiGenerali.DatiGeneraliDocumento.ScontoMaggiorazione){%><%=formatNumberForScreen(body.DatiGenerali.DatiGeneraliDocumento.ScontoMaggiorazione.Importo)%><%}%>
+        </td>
+        <td align="center" style="border-left:1px solid black;border-bottom:1px solid black;">
+            <%=body.DatiGenerali.DatiGeneraliDocumento.Divisa%>
+        </td>
+        <td align="right" style="border-left:1px solid black;border-bottom:1px solid black;border-right:1px solid black;">
+            <%=formatNumberForScreen(parseFloat(body.DatiGenerali.DatiGeneraliDocumento.ImportoTotaleDocumento, 10))%>
+        </td>
+    </tr>
+</table>
+
+<table class="bodyTbl" style="margin:30px auto 0 auto; <%if(isDownload==true){%>width:100<%}else{%>width:90<%}%>%;">
+    <tr>
+        <td class="headertbl" style="border-top:1px solid black;border-left:1px solid black;border-bottom:1px solid black;">
+            Modalità pagamento
+        </td>
+        <td class="headertbl" style="border-top:1px solid black;border-left:1px solid black;border-bottom:1px solid black;">
+            IBAN
+        </td>
+        <td class="headertbl" style="border-top:1px solid black;border-left:1px solid black;border-bottom:1px solid black;">
+            Istituto
+        </td>
+        <td class="headertbl" style="border-top:1px solid black;border-left:1px solid black;border-bottom:1px solid black;">
+            Data scadenza
+        </td>
+        <td class="headertbl" style="border:1px solid black;">
+            Importo
+        </td>
+    </tr>
+    <tr>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;">
+            <%if(body.DatiPagamento){%>
+                <%=body.DatiPagamento.DettaglioPagamento.ModalitaPagamento%>
+            <%}%>
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;">
+            <%if(body.DatiPagamento){%><%=body.DatiPagamento.DettaglioPagamento.IBAN%><%}%>
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;">
+
+        </td>
+        <td style="border-left:1px solid black;border-bottom:1px solid black;">
+            <%if(body.DatiPagamento){%><%=body.DatiPagamento.DettaglioPagamento.DataScadenzaPagamento%><%}%>
+        </td>
+        <td align="right" style="border-left:1px solid black;border-bottom:1px solid black;border-right:1px solid black;">
+            <%if(body.DatiPagamento){%><%=formatNumberForScreen(parseFloat(body.DatiPagamento.DettaglioPagamento.ImportoPagamento,10))%><%}%>
+        </td>
+    </tr>
+</table>
+</body></pdf>
